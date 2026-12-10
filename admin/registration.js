@@ -3,7 +3,7 @@ let regEvent='',regData=null,regBusy=false,regPolling=false,regRevision=0;
 function registrationReset(){regRevision++;regEvent='';regData=null;$('registrationPanel').classList.add('hidden');$('regLink').value='';$('regRows').innerHTML='';$('regNote').textContent='';$('regCounts').textContent='';}
 function registrationPaint(d,first=false){
  regData=d;
- if(first||document.activeElement!==$('regCapacity'))$('regCapacity').value=d.capacity;
+ if(first)$('regCapacity').value=d.capacity;
  $('regCounts').textContent=d.participants.length+' registered · '+d.used+'/'+d.capacity+' slots used · '+(d.open?'Registration open':'Registration closed');
  $('regLink').value=d.key?new URL('../register/#'+d.key,location.href).href:'';
  $('regCopy').disabled=!d.key;$('regOpen').disabled=regBusy||d.status!=='lobby';$('regClose').disabled=regBusy||!d.open;
